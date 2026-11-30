@@ -1,8 +1,8 @@
 name: NextOffer internship scan
 on:
   schedule:
-    # 8 times a day, offset from high-traffic :00 boundaries; UTC.
-    - cron: '17 */3 * * *'
+    # Approx. 3 scans/hour. Off :00 to reduce GitHub Actions scheduler delays.
+    - cron: '7,27,47 * * * *'
   workflow_dispatch:
 permissions:
   contents: write
@@ -29,3 +29,8 @@ jobs:
             git commit -m 'chore: refresh public internship matches'
             git push
           fi
+      - name: Send optional Telegram alerts for new strong matches
+        env:
+          NEXTOFFER_TELEGRAM_BOT_TOKEN: ${{ secrets.NEXTOFFER_TELEGRAM_BOT_TOKEN }}
+          NEXTOFFER_TELEGRAM_CHAT_ID: ${{ secrets.NEXTOFFER_TELEGRAM_CHAT_ID }}
+        run: python notify_matches.py
