@@ -1,6 +1,6 @@
 # v5 verification
 
-Executed locally December 1, 2026: 59 Node tests and 8 Python tests passed. SQL reference queries ran on two datasets each (64 executions), plus incorrect, edge-case-specific, equivalent-CTE and multiple-statement queries. Test commands are in README and CI.
+Executed locally December 1, 2026: 66 Node tests and 8 Python tests passed. SQL reference queries ran on two datasets each (64 executions), plus incorrect, edge-case-specific, equivalent-CTE and multiple-statement queries. Test commands are in README and CI.
 
 | Requested regression | Evidence |
 | --- | --- |
@@ -23,3 +23,7 @@ Manual QA: SQL execution and attempt/draft persistence after refresh; saved-job 
 Release follow-up: the private Telegram test was API-confirmed in workflow 46807303820, and Pages deployment 46807320948 succeeded. Dispatching the test and scanner together exposed a stale-checkout push race; both now check out current main and use bounded, non-forced publication retries. A local two-checkout Git integration test verifies conflict recovery preserves unrelated upstream changes and produces a fast-forward remote result.
 
 Live-site verification also caught a cached pre-v5 finder script being combined with the new preparation script. Versioned local script/data/worker URLs prevent that mix; the dashboard handles unavailable legacy helper methods without crashing. A regression test loads the prep UI with the older finder interface.
+
+Resume follow-up regressions cover the exact three-step prompt structure, selected-job JD isolation, missing-input guards, exclusion of private authorization/profile fields, account-scoped/escaped document storage, and invalidation of approval after editing a draft or changing the JD/base. Every job card exposes copying; no automatic application submission is introduced.
+
+Browser resume QA used a clearly labeled synthetic candidate in localhost: saved the private base, saved a full test JD, verified both were inserted into the generated prompt, copied successfully, saved/approved a draft, rejected approval of unsaved edits, cleared approval after an edit was saved, and confirmed base persistence after refresh. No browser console errors were observed. The actual applicant base was extracted privately from the user-authorized signed-in Simplify preview and was not used in public screenshots or test fixtures.

@@ -42,3 +42,15 @@ Summer notifications sort first. Urgency thresholds are 80+ within 1h, 82+ withi
 Run `node --test tests/*.test.cjs` and `python3 -m unittest discover -s tests -p 'test_*.py'`. No npm installation is required. sql.js 1.13.0 and its license are vendored for a stable free runner. The test workflow runs on PRs and main. Deploy through the repository's existing GitHub Pages workflow/source; no paid host or new backend is introduced.
 
 [PREP_RESEARCH.md](PREP_RESEARCH.md) records official employer requirements, interview-guidance limits and free/premium resource boundaries. Recheck requirements and obtain individual enrollment/work-authorization guidance before employment. Job-board sponsorship labels never establish personal eligibility.
+
+## Per-job resume prompts
+
+Every job card has **Copy resume prompt**. Settings & Backup begins with a private base-resume and editable-template editor. Save plain resume text or an original Overleaf `.tex` source once; the prompt includes it with the selected job, official URL and saved full JD. If a full JD is missing, the prompt asks an assistant with browsing to retrieve the official posting, or asks you to paste it. Board summaries never impersonate complete descriptions.
+
+The supplied three-step format analyzes grouped keywords, rewrites with at most three bullets per role and evidence-backed XYZ outcomes, and rescores/iterates at most three times. Scores are disclosed heuristic estimates, never employer ATS measurements. Missing evidence triggers targeted questions instead of invented metrics or releases. Exact Overleaf formatting needs the original `.tex`; text extracted from a PDF cannot recreate the source template automatically.
+
+Base resumes, customized templates and tailored drafts live in `nextoffer_resume_private_v1:<account-or-local>` on this device, separately from public source, account progress and ordinary backups. The editor offers a private JSON backup/restore; restoration keeps a recovery copy and clears draft approvals. A resume saved before sign-in can be explicitly copied into the signed-in account's document storage without replacing application records. Editing a draft or changing its base/JD invalidates the relevant approval. Resume approval never submits an application.
+
+At the $0 budget, use the copied prompt in your chosen assistant, approve the revised document, and use [free Simplify Copilot autofill](https://help.simplify.jobs/en/articles/2415391-use-copilot-to-autofill-applications), reviewing answers and clicking final Submit yourself. [Simplify Autopilot](https://help.simplify.jobs/help/articles/1784339-get-started-with-autopilot) is a separate paid, supported-job service that submits without a later review step; it is not integrated or enabled here.
+
+The registry also records zero2sudo's Instagram Stories as evaluated but **not ingested**: the public lookup was rate-limited, and no authorized dependable Story feed was established. No Stories coverage is claimed.
