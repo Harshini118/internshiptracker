@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "name": "Official employer reviews",
+      "format": "json",
+      "path": "local:jobs/official-reviewed.json",
+      "enabled": true,
+      "verified_at": "2026-12-01",
+      "attribution": "Official employer descriptions; reviewed December 1, 2026. Recheck before applying."
+    },
+    {
+      "name": "Dreamwork Business",
+      "format": "json",
+      "path": "dreamworkhq/Tech-Internships-2027/main/data/business-listings.json",
+      "enabled": true,
+      "verified_at": "2026-12-01",
+      "attribution": "Dreamwork Business"
+    },
+    {
+      "name": "Dreamwork International",
+      "format": "json",
+      "path": "dreamworkhq/Tech-Internships-2027/main/data/international-listings.json",
+      "enabled": true,
+      "verified_at": "2026-12-01",
+      "attribution": "Dreamwork International"
+    },
+    {
+      "name": "Simplify Summer 2027",
+      "format": "markdown",
+      "path": "SimplifyJobs/Summer2027-Internships/dev/README.md",
+      "enabled": true,
+      "verified_at": "2026-12-01",
+      "attribution": "Simplify Summer 2027"
+    },
+    {
+      "name": "Simplify Off-Season",
+      "format": "markdown",
+      "path": "SimplifyJobs/Summer2027-Internships/dev/README-Off-Season.md",
+      "enabled": true,
+      "verified_at": "2026-12-01",
+      "attribution": "Simplify Off-Season"
+    },
+    {
+      "name": "2027 Tech Jobs Off-Cycle",
+      "format": "markdown",
+      "path": "aprameyak/2027-tech-jobs/main/OFFCYCLE.md",
+      "enabled": true,
+      "verified_at": "2026-12-01",
+      "attribution": "2027 Tech Jobs Off-Cycle"
+    },
+    {
+      "name": "2027 Tech Jobs Summer",
+      "format": "markdown",
+      "path": "aprameyak/2027-tech-jobs/main/SUMMER.md",
+      "enabled": true,
+      "verified_at": "2026-12-01",
+      "attribution": "2027 Tech Jobs Summer"
+    },
+    {
+      "name": "2027 Product Data Business",
+      "format": "markdown",
+      "path": "yt6363/summer-2027-internships/main/README.md",
+      "enabled": true,
+      "verified_at": "2026-12-01",
+      "attribution": "2027 Product Data Business"
+    },
+    {
+      "name": "ApplyGuy Verified Internships",
+      "format": "json",
+      "path": "ApplyGuy/2027-Internships/main/data/internships.json",
+      "enabled": true,
+      "verified_at": "2026-12-01",
+      "attribution": "ApplyGuy (CC BY 4.0)"
+    },
+    {
+      "name": "European Opportunities",
+      "format": "json",
+      "path": "https://techopportunities.eu/open-opportunities.json",
+      "enabled": true,
+      "verified_at": "2026-12-01",
+      "attribution": "European Opportunities"
+    },
+    {
+      "name": "Zapply ML 2027",
+      "format": "markdown",
+      "path": "zapplyjobs/awesome-ml-internships-2027/main/README.md",
+      "enabled": false,
+      "verified_at": "2026-12-01",
+      "reason": "Evaluated: reuse terms prohibit resubmission to third-party job aggregators or feeds. Link-only coverage.",
+      "homepage": "https://github.com/zapplyjobs/awesome-ml-internships-2027"
+    },
+    {
+      "name": "WonOfAKind Data 2027",
+      "format": "markdown",
+      "path": "WonOfAKind/New-Grad-And-Internships-2027/main/internships/data.md",
+      "enabled": false,
+      "verified_at": "2026-12-01",
+      "reason": "Discovered via GitHub search; reuse permission and parser not verified. Not ingested."
+    },
+    {
+      "name": "Notify Careers DS 2027",
+      "format": "markdown",
+      "path": "notify-careers/summer-2027-data-science-internships-us/main/README.md",
+      "enabled": false,
+      "verified_at": "2026-12-01",
+      "reason": "Repository API confirms maintained public repository; reuse permission and parser not verified. Not ingested."
+    }
+  ]
+}

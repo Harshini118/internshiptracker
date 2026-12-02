@@ -1,38 +1,44 @@
-# NextOffer v2 - Simplify CSV verification + graded interview practice
+# NextOffer v5
 
-This is a standalone, offline-first HTML web app. Open `index.html` in a modern browser. It does NOT need a password, account, or server.
+A $0, GitHub Pages command center for Summer 2027 internships first and Spring/off-cycle opportunities second. Open the [live app](https://harshini118.github.io/internshiptracker/). Serve locally with `python3 -m http.server 8765` (WASM/worker loading needs HTTP).
 
-## What's new
+- Today: 180-minute daily plan or 85-minute busy plan, application count, measured SQL weaknesses, adaptive 14-day schedule.
+- SQL: 32 original SQLite problems, bundled sql.js/WASM, sample and edge-case execution, hints, reference solutions, drafts, retakes, review dates and timed mocks. A result match is evidence on these datasets, not proof of equivalence for every database. Column order and requested row order matter; aliases may differ.
+- Analytics / Python / ML: 25 practical concept checks with explanations, written reasoning, SQL follow-ups and free resources. Python itself and spoken answers are not automatically executed/graded.
+- Project Defense: six private evidence workbooks and timed explanation frameworks. No other project repository was authorized or inspected for this release. User notes are not automatically verified source analysis.
+- Finder: Summer default, separate Spring, saved/applied and verification queues; conservative degree/graduation/date rules; employer-evidence links; private authorization settings; JD-based 2–5-day preparation plans. Fit scores are heuristics, not ATS predictions.
 
-### Application tracking through Simplify Job Tracker exports
+## Accounts, applications and recovery
 
-1. Sign in to Simplify normally, open your **Job Tracker**.
-2. Choose **Export CSV** in the action row (see https://help.simplify.jobs/en/articles/2140179-use-the-job-tracker).
-3. In NextOffer open **Applications** -> **Choose exported CSV**.
-4. Check mappings for Company, Job title, Applied date, and Application status. The date MUST be the date of submission, not the date the record was last edited.
-5. Click **Import and verify CSV**. NextOffer checks the saved vs. submitted status, counts submissions by application date, and updates your 5-a-day goal.
-6. Whenever you apply to more jobs, **export again and re-import**. New exports replace the previous snapshot rather than double counting.
+Supabase sign-in and synchronization, existing application records, Simplify CSV imports, job descriptions/reviews, quizzes, spoken-mock history and legacy backups remain supported. New study data is an additive `prep` field in the existing account state; no database schema change is required. See [AUDIT_MIGRATION.md](AUDIT_MIGRATION.md).
 
-Important limitations:
-- This is a manual, user-controlled import; **not a live Simplify API integration**. No public supported Simplify application-tracker API was established. The website does not access your Simplify login.
-- Saved and draft jobs do NOT count toward the 5-a-day goal.
-- Applications missing submission dates are excluded from date-based goals. Update their date in Simplify and export again.
-- On dates represented by imported submissions, NextOffer uses the imported count rather than also adding manual logs. On dates absent from the export, existing manual logs are still used as fallback.
-- Imported CSV data and study progress are stored only inside local browser storage for the website's origin. Backup regularly.
-- Neither the app nor its logic contacts a server to process CSV data.
+Export **Settings & Backup → Download backup JSON** before changing devices. Backups include private application/JD/study notes: keep them private. Authorization settings are separate, browser-local and excluded from these exports and cloud sync. They are scoped to the signed-in account on this device. Re-enter them on another device. Browser storage is not protection from someone with access to that browser.
 
-### Graded interview drills
+Simplify import remains manual: export your Job Tracker CSV, open Applications, select/match columns and confirm actual submission dates/statuses. Saved/draft rows do not count as submissions. On dates covered by imported submissions, the CSV count replaces the manual count to prevent double counting; on other dates, manual records remain the fallback. Never automatically submit applications.
 
-Open **Interview lab**, pick Analytics / BI, Product data science, ML / AI, Product management, or Business analytics, and answer the 5-question practice quiz. The site grades answers locally, explains your mistakes, stores your history and completes the interview checkbox automatically. The 25-minute timer, spoken mock prompt and self-reported practice review are still available. There is no live execution of submitted Python/SQL code and no automatic grading of spoken answers.
+## Scanner and actual coverage
 
-## Upgrade from old NextOffer
+`jobs/sources.json` is the maintained registry. It supports JSON, Markdown/HTML tables and CSV (canonical columns: company, title, location, url/listingUrl, season/term, education, description). The scanner preserves public metadata, source attribution, first discovery, aliases and source health, preferring direct employer URLs. Explicitly ineligible records remain public metadata for audit but are excluded from active browser queues and notifications.
 
-Your old browser's `localStorage` might not carry between different local file paths or devices. Open the original NextOffer website, navigate to **Settings & backup**, and download the JSON. Then open the v2 website, go to **Settings & backup**, and **Import backup**. This merges the older fields into a newer default state. Then export a Simplify CSV and import it in Applications.
+The registry lists exactly what is ingested and why evaluated sources are disabled. ApplyGuy is attributed under CC BY 4.0; its data is normalized/filtered. Zapply ML was evaluated but is link-only because its published terms prohibit republication to third-party aggregators/feeds. Additional discovered repositories remain disabled pending reuse/parser verification. Existing boards do not cover every employer or international destination.
 
-## Saving data
+Dates from third-party boards are **board-reported/listed**, including precise-looking ISO strings. Only `date_basis: employer-posted` with precise employer evidence can produce an employer freshness alert. `first_seen` means discovery by NextOffer. Relative board ages are estimates, not employer timestamps. Source health exposes retrieval failures, last success, matched rows, duplicate counts, and upstream update times where supplied.
 
-Use **Settings & backup -> Download backup JSON** frequently. The app is offline-first and does not provide a cloud account. Avoid clearing browser storage without downloading a backup first. No application is submitted by this app; apply in Simplify or on the employer site.
+## Telegram
 
-## Hosting
+The scheduled scanner retains `7,27,47 * * * *` (aim: 20 minutes; GitHub and boards can be late). Existing Actions secret names are unchanged:
 
-You can serve `index.html` from GitHub Pages or another static web host; it does not include authentication or a backend, so uploaded CSVs are parsed in your browser only. Hosting alone does NOT sync progress across browsers. Protect exported backups, because they contain private application information.
+- `NEXTOFFER_TELEGRAM_BOT_TOKEN`
+- `NEXTOFFER_TELEGRAM_CHAT_ID`
+
+Start the bot privately, then manually dispatch **NextOffer private Telegram test** on `main`. Inspect the workflow result and your chat. `jobs/notification-status.json` contains redacted status only. Delivery is recorded only when Telegram responds `ok: true` with a message ID; API acceptance is not proof the recipient read it. Failures make the workflow fail after committing redacted health.
+
+Optional `NEXTOFFER_AUTH_PROFILE` is private JSON in Actions secrets, never a repository file. It uses `countries` (country-code → `unknown`, `none`, `confirmed`), `confirmedUntil`, `employerVerified` (specific job ID), and optional `usCitizen`. A future path never authorizes work. Without a confirmed employer-specific current path, notices remain non-urgent, explicitly unverified discovery notices. The public scanner cannot read your device-only profile. Do not enter a real private profile into workflow inputs or public issue comments.
+
+Summer notifications sort first. Urgency thresholds are 80+ within 1h, 82+ within 24h and 90+ within 72h, requiring precise employer dates and confirmed compatibility; unknown/board dates get a distinct discovery category. Ineligible/stale/incompatible records cannot alert.
+
+## Tests and deployment
+
+Run `node --test tests/*.test.cjs` and `python3 -m unittest discover -s tests -p 'test_*.py'`. No npm installation is required. sql.js 1.13.0 and its license are vendored for a stable free runner. The test workflow runs on PRs and main. Deploy through the repository's existing GitHub Pages workflow/source; no paid host or new backend is introduced.
+
+[PREP_RESEARCH.md](PREP_RESEARCH.md) records official employer requirements, interview-guidance limits and free/premium resource boundaries. Recheck requirements and obtain individual enrollment/work-authorization guidance before employment. Job-board sponsorship labels never establish personal eligibility.
