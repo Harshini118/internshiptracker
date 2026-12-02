@@ -1,0 +1,20 @@
+[
+{"name":"masters only","job":{"title":"Data Analyst Intern Summer 2027","description":"Master's students only"},"expect":{"education":"ineligible"}},
+{"name":"PhD only","job":{"title":"Data Science PhD Intern Summer 2027"},"expect":{"education":"ineligible"}},
+{"name":"bachelors or masters","job":{"title":"Summer 2027 Data Analyst Intern","description":"Bachelor's or master's students accepted. Graduation between December 2027 and June 2028."},"expect":{"education":"eligible","term":"summer"}},
+{"name":"preferred masters not mandatory","job":{"title":"Summer 2027 BI Intern","description":"Bachelor's degree enrolled. Graduation October 2027 to December 2030. Preferred: master's students."},"expect":{"education":"eligible"}},
+{"name":"2029 graduation excludes","job":{"title":"Summer 2027 Data Analyst Intern","description":"Bachelor's students graduating between May 2029 and June 2030."},"expect":{"education":"ineligible"}},
+{"name":"month window excludes June","job":{"title":"Summer 2027 Data Analyst Intern","description":"Bachelor's students graduating between August 2028 and December 2028."},"expect":{"education":"ineligible"}},
+{"name":"completed bachelor","job":{"title":"Summer 2027 Data Analyst Intern","description":"Must have completed bachelor's before internship."},"expect":{"education":"ineligible"}},
+{"name":"january only","job":{"title":"Data Analyst Intern January 2027","term":"Spring / off-cycle"},"expect":{"term":"ineligible"}},
+{"name":"march offcycle","job":{"title":"Spring 2027 Data Analyst Intern","start_date":"2027-03-22","end_date":"2027-08-15"},"expect":{"term":"spring","termConfirmed":true}},
+{"name":"june summer","job":{"title":"Summer 2027 Data Analyst Intern","start_date":"2027-06-14","end_date":"2027-08-31"},"expect":{"term":"summer","termConfirmed":true}},
+{"name":"international retained","job":{"title":"Summer 2027 Data Analyst Intern","country_code":"GB","location":"London"},"expect":{"term":"summer","excluded":false,"authorization":"unknown"}},
+{"name":"unknown sponsorship","job":{"title":"Summer 2027 BI Intern"},"expect":{"authorization":"unknown"}},
+{"name":"future path never current","job":{"id":"1","title":"Summer 2027 BI Intern","country_code":"US","official_evidence":"https://example.com/careers","description":"Existing unrestricted work authorization required"},"profile":{"futurePath":"possible student status","jobCountry":"US","currentAuthorization":"none"},"expect":{"authorization":"incompatible"}},
+{"name":"no sponsorship still visible","job":{"title":"Summer 2027 BI Intern","description":"No visa sponsorship","official_evidence":"https://example.com/careers"},"expect":{"authorization":"potential","excluded":false}},
+{"name":"country independent","job":{"id":"1","title":"Summer 2027 BI Intern","country_code":"GB","official_evidence":"https://example.com/careers"},"profile":{"jobCountry":"US","currentAuthorization":"confirmed","confirmedUntil":"2028-01-01","employerVerified":"1"},"expect":{"authorization":"unknown"}},
+{"name":"board claims not official evidence","job":{"title":"Summer 2027 BI Intern","description":"No visa sponsorship"},"expect":{"authorization":"unknown"}},
+{"name":"title insufficient education","job":{"title":"Summer 2027 Data Science Intern"},"expect":{"education":"unknown"}},
+{"name":"permanent excluded","job":{"title":"Data Analyst","employment_type":"permanent"},"expect":{"excluded":true}}
+]

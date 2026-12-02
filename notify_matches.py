@@ -6,6 +6,7 @@ account email, or application answers. Secrets must be GitHub Actions secrets.
 No bot secrets, URLs containing bot secrets, or API payloads are printed.
 """
 from __future__ import annotations
+from job_policy import evaluate
 import datetime as dt
 import json
 import os
@@ -30,7 +31,7 @@ def fit(title, term=''):
     elif has(r'project manag|program manag|product operations'): value=77
     elif has(r'operations|strategy|financial analyst|supply chain'): value=73
     else: value=65
-    if term=='Spring / off-cycle':value+=3
+    if term=='Summer':value+=0
     return min(98,value)
 
 
@@ -45,66 +46,81 @@ def age_hours(job, when):
     except (ValueError,TypeError):return None
 
 
-def urgency(job, when):
+def urgency(job, when, profile=None):
+    e=evaluate(job,profile)
+    if e['excluded'] or e['authorization']=='incompatible' or e['term'] not in ('summer','spring'):return None
+    # A public scanner cannot infer private authorization. Unverified paths get discovery notices only.
+    if e['authorization']!='compatible':
+        return (1,'NEWLY DISCOVERED / ELIGIBILITY NEEDS VERIFICATION',fit(job.get('title',''))) if fit(job.get('title',''))>=90 else None
     score=fit(job.get('title',''),job.get('term',''))
     age=age_hours(job,when)
-    precise=job.get('date_precision') in ('instant','hour')
+    precise=job.get('date_precision') in ('instant','hour') and job.get('date_basis')=='employer-posted'
     if precise and age is not None and 0<=age<=1 and score>=80:
-        return (4,'SOURCE REPORTS <1H' if job.get('date_basis')=='source-reported' else 'NEWLY INDEXED <1H',score)
+        return (4,'EMPLOYER POSTED <1H',score)
     if precise and age is not None and 0<=age<=24 and score>=82:
         return (3,'REPORTED <24H',score)
-    if age is not None and 0<=age<=72 and score>=90:
+    if precise and age is not None and 0<=age<=72 and score>=90:
         basis=job.get('date_basis','')
         return (2,'RECENT BOARD DATE' if basis.startswith('board') else 'POSTED <3D',score)
-    if age is None and score>=90:
+    if (age is None or not precise) and score>=90:
         # No posted date: alert as newly discovered, not newly posted.
         return (1,'DATE UNKNOWN / NEW TO FEED',score)
     return None
 
 
-def candidates(feed, now=None):
+def candidates(feed, now=None, profile=None):
     now=now or dt.datetime.now(dt.timezone.utc)
     new=set(feed.get('new_ids',[]))
     if not new:return []
     jobs=[]
     for job in feed.get('jobs',[]):
         if job.get('id') not in new or job.get('stale'):continue
-        status=urgency(job,now)
+        status=urgency(job,now,profile)
         if status and (job.get('url') or '').startswith('https://'):
             jobs.append((status,job))
-    return sorted(jobs,key=lambda pair:(pair[0][0],pair[0][2]),reverse=True)
+    return sorted(jobs,key=lambda pair:(evaluate(pair[1])['term']=='summer',pair[0][0],pair[0][2]),reverse=True)
 
+
+STATUS=FEED.parent/'notification-status.json'
+
+def send(token,chat,message):
+    payload=urllib.parse.urlencode({'chat_id':chat,'text':message,'disable_web_page_preview':'true'}).encode()
+    req=urllib.request.Request('https://api.telegram.org/bot'+token+'/sendMessage',data=payload,headers={'User-Agent':'NextOffer-alerts/5','Content-Type':'application/x-www-form-urlencoded'})
+    try:
+        with urllib.request.urlopen(req,timeout=15) as response:
+            body=json.loads(response.read(65536))
+            return body.get('ok') is True and isinstance(body.get('result'),dict) and bool(body['result'].get('message_id'))
+    except Exception:
+        return False  # Exceptions can contain token-bearing URLs. Never print them.
 
 def main():
-    feed=json.loads(FEED.read_text())
-    selected=candidates(feed)
-    print(f'New high-fit alerts this scan: {len(selected)} (from {feed.get("new_count",0)} newly indexed jobs)')
+    stamp=dt.datetime.now(dt.timezone.utc).isoformat()
+    try: old=json.loads(STATUS.read_text())
+    except (OSError,ValueError): old={}
     token=os.environ.get('NEXTOFFER_TELEGRAM_BOT_TOKEN','').strip()
     chat=os.environ.get('NEXTOFFER_TELEGRAM_CHAT_ID','').strip()
-    if not token or not chat:
-        print('Telegram notifications are disabled until both GitHub Actions secrets are added.')
-        return 0
-    if not selected:return 0
-    top=selected[:7]
-    lines=['🚀 NextOffer — new high-fit internship matches',
-           'Title-based match estimates, not ATS scores. Check eligibility and posting status.','']
-    for (priority,label,score),job in top:
-        # Keep raw URLs as provided by the source; message is plain text, not HTML.
-        lines.append(f'{label} | {score}/100 | {job.get("company","")} — {job.get("title","")}')
-        lines.append(str(job.get('url','')))
-        lines.append('')
-    if len(selected)>len(top):lines.append(f'+{len(selected)-len(top)} more in your NextOffer queue.')
-    lines.append('Open: https://harshini118.github.io/internshiptracker/')
-    payload=urllib.parse.urlencode({'chat_id':chat,'text':'\n'.join(lines),'disable_web_page_preview':'true'}).encode()
-    req=urllib.request.Request('https://api.telegram.org/bot'+token+'/sendMessage',data=payload,headers={'User-Agent':'NextOffer-alerts/2','Content-Type':'application/x-www-form-urlencoded'})
-    try:
-        # Never print the exception: the API URL includes the private bot token.
-        with urllib.request.urlopen(req,timeout=15) as resp:
-            body=json.loads(resp.read(2048))
-            print('Telegram notification delivered.' if body.get('ok') else 'Telegram notification was rejected; review bot setup.')
-    except Exception:
-        print('Telegram notification failed. Check bot token, chat ID and bot-start step. No secrets printed.')
-    return 0
-
+    test=os.environ.get('NEXTOFFER_TEST_NOTIFICATION')=='1'
+    try:profile=json.loads(os.environ.get('NEXTOFFER_AUTH_PROFILE','{}'))
+    except ValueError:profile={}
+    selected=[] if test else candidates(json.loads(FEED.read_text()),profile=profile)
+    status={'version':1,'status':'not_configured','checked_at':stamp,'attempted_at':old.get('attempted_at'),'last_success_at':old.get('last_success_at'),'verified':old.get('verified',False),'result':old.get('result','none')}
+    if token and chat:
+        status['status']='no_matches'
+        if test or selected:
+            lines=['NextOffer — private notification test' if test else 'NextOffer — Summer first, Spring second', 'Discovery and fit estimates are not verified eligibility or employer ATS scores. Confirm authorization before employment.','']
+            for (_,label,score),job in selected[:7]:
+                lines.extend([f"{evaluate(job)['term'].upper()} | {label} | {score}/100 | {job.get('company','')} — {job.get('title','')}",str(job.get('url','')),''])
+            lines.append('https://harshini118.github.io/internshiptracker/')
+            ok=send(token,chat,'\n'.join(lines))
+            status.update(status='delivered' if ok else 'failed',attempted_at=stamp,result='api_confirmed' if ok else 'not_confirmed',verified=ok)
+            if ok:status['last_success_at']=stamp
+            print('Telegram API delivery confirmed.' if ok else 'Telegram delivery not confirmed. No credentials printed.')
+    else:
+        status['verified']=False
+        print('Telegram not configured. Set both repository Actions secrets.')
+    STATUS.parent.mkdir(exist_ok=True)
+    STATUS.write_text(json.dumps(status,indent=2)+'\n')
+    print(f'Eligible discovery candidates: {len(selected)}. Status: {status["status"]}.')
+    return 1 if status['status']=='failed' else 0
 
 if __name__=='__main__':raise SystemExit(main())

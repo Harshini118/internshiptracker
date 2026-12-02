@@ -1,0 +1,1713 @@
+{
+  "schema": "CREATE TABLE customers(id INTEGER PRIMARY KEY, name TEXT, segment TEXT, signup_date TEXT);\nCREATE TABLE orders(id INTEGER PRIMARY KEY, customer_id INTEGER, order_date TEXT, amount REAL, status TEXT);\nCREATE TABLE events(customer_id INTEGER, event_date TEXT, event TEXT);\nCREATE TABLE experiments(customer_id INTEGER, variant TEXT, converted INTEGER);",
+  "sample": {
+    "customers": [
+      [
+        1,
+        "Ari",
+        "SMB",
+        "2027-01-01"
+      ],
+      [
+        2,
+        "Bo",
+        "Enterprise",
+        "2027-01-03"
+      ],
+      [
+        3,
+        "Cam",
+        "SMB",
+        "2027-02-01"
+      ],
+      [
+        4,
+        "Dee",
+        null,
+        "2027-02-02"
+      ],
+      [
+        5,
+        "Eli",
+        "Enterprise",
+        "2027-02-03"
+      ]
+    ],
+    "orders": [
+      [
+        1,
+        1,
+        "2027-02-01",
+        100,
+        "paid"
+      ],
+      [
+        2,
+        1,
+        "2027-02-02",
+        50,
+        "paid"
+      ],
+      [
+        3,
+        2,
+        "2027-02-02",
+        200,
+        "paid"
+      ],
+      [
+        4,
+        2,
+        "2027-02-03",
+        200,
+        "cancelled"
+      ],
+      [
+        5,
+        3,
+        "2027-02-04",
+        null,
+        "paid"
+      ],
+      [
+        6,
+        3,
+        "2027-02-05",
+        100,
+        "paid"
+      ],
+      [
+        7,
+        1,
+        "2027-03-01",
+        100,
+        "paid"
+      ],
+      [
+        8,
+        4,
+        "2027-03-01",
+        0,
+        "paid"
+      ]
+    ],
+    "events": [
+      [
+        1,
+        "2027-01-01",
+        "visit"
+      ],
+      [
+        1,
+        "2027-01-01",
+        "signup"
+      ],
+      [
+        1,
+        "2027-01-08",
+        "visit"
+      ],
+      [
+        2,
+        "2027-01-03",
+        "visit"
+      ],
+      [
+        2,
+        "2027-01-04",
+        "signup"
+      ],
+      [
+        3,
+        "2027-02-01",
+        "visit"
+      ],
+      [
+        3,
+        "2027-02-01",
+        "signup"
+      ],
+      [
+        3,
+        "2027-02-08",
+        "visit"
+      ],
+      [
+        4,
+        "2027-02-02",
+        "visit"
+      ],
+      [
+        1,
+        "2027-02-01",
+        "purchase"
+      ]
+    ],
+    "experiments": [
+      [
+        1,
+        "A",
+        1
+      ],
+      [
+        2,
+        "A",
+        0
+      ],
+      [
+        3,
+        "B",
+        1
+      ],
+      [
+        4,
+        "B",
+        1
+      ],
+      [
+        5,
+        "B",
+        0
+      ]
+    ]
+  },
+  "variants": [
+    {
+      "customers": [
+        [
+          1,
+          "Ari",
+          "SMB",
+          "2027-01-01"
+        ],
+        [
+          2,
+          "Bo",
+          "Enterprise",
+          "2027-01-03"
+        ],
+        [
+          3,
+          "Cam",
+          "SMB",
+          "2027-02-01"
+        ],
+        [
+          4,
+          "Dee",
+          null,
+          "2027-02-02"
+        ],
+        [
+          5,
+          "Eli",
+          "Enterprise",
+          "2027-02-03"
+        ]
+      ],
+      "orders": [
+        [
+          1,
+          1,
+          "2027-02-01",
+          100,
+          "paid"
+        ],
+        [
+          2,
+          1,
+          "2027-02-02",
+          50,
+          "paid"
+        ],
+        [
+          3,
+          2,
+          "2027-02-02",
+          200,
+          "paid"
+        ],
+        [
+          4,
+          2,
+          "2027-02-03",
+          200,
+          "cancelled"
+        ],
+        [
+          5,
+          3,
+          "2027-02-04",
+          null,
+          "paid"
+        ],
+        [
+          6,
+          3,
+          "2027-02-05",
+          100,
+          "paid"
+        ],
+        [
+          7,
+          1,
+          "2027-03-01",
+          100,
+          "paid"
+        ],
+        [
+          8,
+          4,
+          "2027-03-01",
+          0,
+          "paid"
+        ]
+      ],
+      "events": [
+        [
+          1,
+          "2027-01-01",
+          "visit"
+        ],
+        [
+          1,
+          "2027-01-01",
+          "signup"
+        ],
+        [
+          1,
+          "2027-01-08",
+          "visit"
+        ],
+        [
+          2,
+          "2027-01-03",
+          "visit"
+        ],
+        [
+          2,
+          "2027-01-04",
+          "signup"
+        ],
+        [
+          3,
+          "2027-02-01",
+          "visit"
+        ],
+        [
+          3,
+          "2027-02-01",
+          "signup"
+        ],
+        [
+          3,
+          "2027-02-08",
+          "visit"
+        ],
+        [
+          4,
+          "2027-02-02",
+          "visit"
+        ],
+        [
+          1,
+          "2027-02-01",
+          "purchase"
+        ]
+      ],
+      "experiments": [
+        [
+          1,
+          "A",
+          1
+        ],
+        [
+          2,
+          "A",
+          0
+        ],
+        [
+          3,
+          "B",
+          1
+        ],
+        [
+          4,
+          "B",
+          1
+        ],
+        [
+          5,
+          "B",
+          0
+        ]
+      ]
+    },
+    {
+      "customers": [
+        [
+          1,
+          "Ari",
+          "SMB",
+          "2027-01-01"
+        ],
+        [
+          2,
+          "Bo",
+          "Enterprise",
+          "2027-01-03"
+        ],
+        [
+          3,
+          "Cam",
+          "SMB",
+          "2027-02-01"
+        ],
+        [
+          4,
+          "Dee",
+          null,
+          "2027-02-02"
+        ],
+        [
+          5,
+          "Eli",
+          "Enterprise",
+          "2027-02-03"
+        ],
+        [
+          6,
+          "Fox",
+          "SMB",
+          "2027-01-01"
+        ],
+        [
+          7,
+          "Gray",
+          null,
+          "2027-03-01"
+        ]
+      ],
+      "orders": [
+        [
+          1,
+          1,
+          "2027-02-01",
+          100,
+          "paid"
+        ],
+        [
+          2,
+          1,
+          "2027-02-02",
+          50,
+          "paid"
+        ],
+        [
+          3,
+          2,
+          "2027-02-02",
+          200,
+          "paid"
+        ],
+        [
+          4,
+          2,
+          "2027-02-03",
+          200,
+          "cancelled"
+        ],
+        [
+          5,
+          3,
+          "2027-02-04",
+          null,
+          "paid"
+        ],
+        [
+          6,
+          3,
+          "2027-02-05",
+          100,
+          "paid"
+        ],
+        [
+          7,
+          1,
+          "2027-03-01",
+          100,
+          "paid"
+        ],
+        [
+          8,
+          4,
+          "2027-03-01",
+          0,
+          "paid"
+        ],
+        [
+          9,
+          6,
+          "2027-02-01",
+          200,
+          "paid"
+        ],
+        [
+          10,
+          6,
+          "2027-02-06",
+          200,
+          "paid"
+        ],
+        [
+          11,
+          7,
+          "2027-03-02",
+          null,
+          "cancelled"
+        ]
+      ],
+      "events": [
+        [
+          1,
+          "2027-01-01",
+          "visit"
+        ],
+        [
+          1,
+          "2027-01-01",
+          "signup"
+        ],
+        [
+          1,
+          "2027-01-08",
+          "visit"
+        ],
+        [
+          2,
+          "2027-01-03",
+          "visit"
+        ],
+        [
+          2,
+          "2027-01-04",
+          "signup"
+        ],
+        [
+          3,
+          "2027-02-01",
+          "visit"
+        ],
+        [
+          3,
+          "2027-02-01",
+          "signup"
+        ],
+        [
+          3,
+          "2027-02-08",
+          "visit"
+        ],
+        [
+          4,
+          "2027-02-02",
+          "visit"
+        ],
+        [
+          1,
+          "2027-02-01",
+          "purchase"
+        ],
+        [
+          1,
+          "2027-01-08",
+          "visit"
+        ],
+        [
+          6,
+          "2027-01-01",
+          "visit"
+        ],
+        [
+          6,
+          "2027-01-01",
+          "signup"
+        ]
+      ],
+      "experiments": [
+        [
+          1,
+          "A",
+          1
+        ],
+        [
+          2,
+          "A",
+          0
+        ],
+        [
+          3,
+          "B",
+          1
+        ],
+        [
+          4,
+          "B",
+          1
+        ],
+        [
+          5,
+          "B",
+          0
+        ],
+        [
+          6,
+          "A",
+          0
+        ],
+        [
+          7,
+          "B",
+          0
+        ]
+      ]
+    }
+  ],
+  "problems": [
+    {
+      "id": 1,
+      "title": "Select a customer roster",
+      "concept": "SELECT",
+      "difficulty": "Foundation",
+      "prompt": "Return id and name for all customers, sorted by id.",
+      "hint": "Select only requested columns.",
+      "solution": "SELECT id,name FROM customers ORDER BY id",
+      "explanation": "Select only requested columns. Avoid SELECT * when the contract names two columns.",
+      "mistakes": "Avoid SELECT * when the contract names two columns.",
+      "expected": {
+        "columns": [
+          "id",
+          "name"
+        ],
+        "values": [
+          [
+            1,
+            "Ari"
+          ],
+          [
+            2,
+            "Bo"
+          ],
+          [
+            3,
+            "Cam"
+          ],
+          [
+            4,
+            "Dee"
+          ],
+          [
+            5,
+            "Eli"
+          ]
+        ]
+      },
+      "resource": "sqlbolt"
+    },
+    {
+      "id": 2,
+      "title": "Find large paid orders",
+      "concept": "WHERE",
+      "difficulty": "Foundation",
+      "prompt": "Return order id and amount for paid orders worth at least 100, ordered by id.",
+      "hint": "Combine both filters with AND.",
+      "solution": "SELECT id,amount FROM orders WHERE status='paid' AND amount>=100 ORDER BY id",
+      "explanation": "Combine both filters with AND. Cancelled orders are not revenue.",
+      "mistakes": "Cancelled orders are not revenue.",
+      "expected": {
+        "columns": [
+          "id",
+          "amount"
+        ],
+        "values": [
+          [
+            1,
+            100.0
+          ],
+          [
+            3,
+            200.0
+          ],
+          [
+            6,
+            100.0
+          ],
+          [
+            7,
+            100.0
+          ]
+        ]
+      },
+      "resource": "sqlbolt"
+    },
+    {
+      "id": 3,
+      "title": "Count customer segments",
+      "concept": "DISTINCT",
+      "difficulty": "Foundation",
+      "prompt": "Return distinct non-NULL segments in alphabetical order.",
+      "hint": "NULL needs IS NOT NULL.",
+      "solution": "SELECT DISTINCT segment FROM customers WHERE segment IS NOT NULL ORDER BY segment",
+      "explanation": "NULL needs IS NOT NULL. DISTINCT includes one NULL unless you filter it.",
+      "mistakes": "DISTINCT includes one NULL unless you filter it.",
+      "expected": {
+        "columns": [
+          "segment"
+        ],
+        "values": [
+          [
+            "Enterprise"
+          ],
+          [
+            "SMB"
+          ]
+        ]
+      },
+      "resource": "sqlbolt"
+    },
+    {
+      "id": 4,
+      "title": "Largest three transactions",
+      "concept": "Sorting",
+      "difficulty": "Foundation",
+      "prompt": "Return paid order id and amount for the largest three known amounts. Break ties by smaller id.",
+      "hint": "Use a deterministic secondary sort.",
+      "solution": "SELECT id,amount FROM orders WHERE status='paid' AND amount IS NOT NULL ORDER BY amount DESC,id LIMIT 3",
+      "explanation": "Use a deterministic secondary sort. Ties without a secondary key can change output.",
+      "mistakes": "Ties without a secondary key can change output.",
+      "expected": {
+        "columns": [
+          "id",
+          "amount"
+        ],
+        "values": [
+          [
+            3,
+            200.0
+          ],
+          [
+            1,
+            100.0
+          ],
+          [
+            6,
+            100.0
+          ]
+        ]
+      },
+      "resource": "sqlbolt"
+    },
+    {
+      "id": 5,
+      "title": "Revenue by buyer",
+      "concept": "GROUP BY",
+      "difficulty": "Foundation",
+      "prompt": "Return customer_id and total paid amount for buyers with known paid amounts, ordered by customer_id.",
+      "hint": "Filter then group.",
+      "solution": "SELECT customer_id,SUM(amount) FROM orders WHERE status='paid' AND amount IS NOT NULL GROUP BY customer_id ORDER BY customer_id",
+      "explanation": "Filter then group. SUM ignores NULL; do not count cancelled amounts.",
+      "mistakes": "SUM ignores NULL; do not count cancelled amounts.",
+      "expected": {
+        "columns": [
+          "customer_id",
+          "SUM(amount)"
+        ],
+        "values": [
+          [
+            1,
+            250.0
+          ],
+          [
+            2,
+            200.0
+          ],
+          [
+            3,
+            100.0
+          ],
+          [
+            4,
+            0.0
+          ]
+        ]
+      },
+      "resource": "sqlbolt"
+    },
+    {
+      "id": 6,
+      "title": "Repeat buyers",
+      "concept": "HAVING",
+      "difficulty": "Foundation",
+      "prompt": "Return customer_id and number of paid orders for buyers with at least two, ordered by customer_id.",
+      "hint": "HAVING filters aggregated groups.",
+      "solution": "SELECT customer_id,COUNT(*) FROM orders WHERE status='paid' GROUP BY customer_id HAVING COUNT(*)>=2 ORDER BY customer_id",
+      "explanation": "HAVING filters aggregated groups. WHERE cannot filter COUNT(*).",
+      "mistakes": "WHERE cannot filter COUNT(*).",
+      "expected": {
+        "columns": [
+          "customer_id",
+          "COUNT(*)"
+        ],
+        "values": [
+          [
+            1,
+            3
+          ],
+          [
+            3,
+            2
+          ]
+        ]
+      },
+      "resource": "sqlbolt"
+    },
+    {
+      "id": 7,
+      "title": "Label unknown segments",
+      "concept": "COALESCE",
+      "difficulty": "Foundation",
+      "prompt": "Return customer id and segment, replacing NULL with Unknown, sorted by id.",
+      "hint": "Use COALESCE.",
+      "solution": "SELECT id,COALESCE(segment,'Unknown') FROM customers ORDER BY id",
+      "explanation": "Use COALESCE. NULL is not an empty string.",
+      "mistakes": "NULL is not an empty string.",
+      "expected": {
+        "columns": [
+          "id",
+          "COALESCE(segment,'Unknown')"
+        ],
+        "values": [
+          [
+            1,
+            "SMB"
+          ],
+          [
+            2,
+            "Enterprise"
+          ],
+          [
+            3,
+            "SMB"
+          ],
+          [
+            4,
+            "Unknown"
+          ],
+          [
+            5,
+            "Enterprise"
+          ]
+        ]
+      },
+      "resource": "sqlbolt"
+    },
+    {
+      "id": 8,
+      "title": "Missing amounts audit",
+      "concept": "NULL",
+      "difficulty": "Foundation",
+      "prompt": "Return paid order id with a NULL amount, sorted by id.",
+      "hint": "Use IS NULL.",
+      "solution": "SELECT id FROM orders WHERE status='paid' AND amount IS NULL ORDER BY id",
+      "explanation": "Use IS NULL. amount = NULL never evaluates true.",
+      "mistakes": "amount = NULL never evaluates true.",
+      "expected": {
+        "columns": [
+          "id"
+        ],
+        "values": [
+          [
+            5
+          ]
+        ]
+      },
+      "resource": "sqlbolt"
+    },
+    {
+      "id": 9,
+      "title": "Buyer names on transactions",
+      "concept": "INNER JOIN",
+      "difficulty": "Intermediate",
+      "prompt": "Return paid order id and buyer name sorted by order id.",
+      "hint": "Join on the foreign key.",
+      "solution": "SELECT o.id,c.name FROM orders o JOIN customers c ON c.id=o.customer_id WHERE o.status='paid' ORDER BY o.id",
+      "explanation": "Join on the foreign key. A missing join condition creates a cross product.",
+      "mistakes": "A missing join condition creates a cross product.",
+      "expected": {
+        "columns": [
+          "id",
+          "name"
+        ],
+        "values": [
+          [
+            1,
+            "Ari"
+          ],
+          [
+            2,
+            "Ari"
+          ],
+          [
+            3,
+            "Bo"
+          ],
+          [
+            5,
+            "Cam"
+          ],
+          [
+            6,
+            "Cam"
+          ],
+          [
+            7,
+            "Ari"
+          ],
+          [
+            8,
+            "Dee"
+          ]
+        ]
+      },
+      "resource": "sqlbolt"
+    },
+    {
+      "id": 10,
+      "title": "Include non-buyers",
+      "concept": "LEFT JOIN",
+      "difficulty": "Intermediate",
+      "prompt": "Return every customer id and count of their paid orders, including zero, sorted by id.",
+      "hint": "Put the paid filter in ON.",
+      "solution": "SELECT c.id,COUNT(o.id) FROM customers c LEFT JOIN orders o ON c.id=o.customer_id AND o.status='paid' GROUP BY c.id ORDER BY c.id",
+      "explanation": "Put the paid filter in ON. WHERE o.status removes non-buyers; COUNT(*) counts the null-extended row.",
+      "mistakes": "WHERE o.status removes non-buyers; COUNT(*) counts the null-extended row.",
+      "expected": {
+        "columns": [
+          "id",
+          "COUNT(o.id)"
+        ],
+        "values": [
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            5,
+            0
+          ]
+        ]
+      },
+      "resource": "sqlbolt"
+    },
+    {
+      "id": 11,
+      "title": "Avoid double counting",
+      "concept": "Join cardinality",
+      "difficulty": "Intermediate",
+      "prompt": "Return total known paid revenue as a single number. Events must not multiply order rows.",
+      "hint": "Do you need to join events at all?",
+      "solution": "SELECT SUM(amount) FROM orders WHERE status='paid'",
+      "explanation": "Do you need to join events at all? Joining two one-to-many tables inflates totals.",
+      "mistakes": "Joining two one-to-many tables inflates totals.",
+      "expected": {
+        "columns": [
+          "SUM(amount)"
+        ],
+        "values": [
+          [
+            550.0
+          ]
+        ]
+      },
+      "resource": "sqlbolt"
+    },
+    {
+      "id": 12,
+      "title": "Unique daily buyers",
+      "concept": "COUNT DISTINCT",
+      "difficulty": "Intermediate",
+      "prompt": "Return order_date and unique paid buyer count sorted by date.",
+      "hint": "Count distinct buyers, not orders.",
+      "solution": "SELECT order_date,COUNT(DISTINCT customer_id) FROM orders WHERE status='paid' GROUP BY order_date ORDER BY order_date",
+      "explanation": "Count distinct buyers, not orders. One buyer may place multiple orders.",
+      "mistakes": "One buyer may place multiple orders.",
+      "expected": {
+        "columns": [
+          "order_date",
+          "COUNT(DISTINCT customer_id)"
+        ],
+        "values": [
+          [
+            "2027-02-01",
+            1
+          ],
+          [
+            "2027-02-02",
+            2
+          ],
+          [
+            "2027-02-04",
+            1
+          ],
+          [
+            "2027-02-05",
+            1
+          ],
+          [
+            "2027-03-01",
+            2
+          ]
+        ]
+      },
+      "resource": "sqlbolt"
+    },
+    {
+      "id": 13,
+      "title": "Order value buckets",
+      "concept": "CASE WHEN",
+      "difficulty": "Intermediate",
+      "prompt": "Return paid order id and bucket: unknown for NULL, large for amount >=150, otherwise standard. Sort by id.",
+      "hint": "Handle NULL before thresholds.",
+      "solution": "SELECT id,CASE WHEN amount IS NULL THEN 'unknown' WHEN amount>=150 THEN 'large' ELSE 'standard' END FROM orders WHERE status='paid' ORDER BY id",
+      "explanation": "Handle NULL before thresholds. NULL comparisons fall through to ELSE.",
+      "mistakes": "NULL comparisons fall through to ELSE.",
+      "expected": {
+        "columns": [
+          "id",
+          "CASE WHEN amount IS NULL THEN 'unknown' WHEN amount>=150 THEN 'large' ELSE 'standard' END"
+        ],
+        "values": [
+          [
+            1,
+            "standard"
+          ],
+          [
+            2,
+            "standard"
+          ],
+          [
+            3,
+            "large"
+          ],
+          [
+            5,
+            "unknown"
+          ],
+          [
+            6,
+            "standard"
+          ],
+          [
+            7,
+            "standard"
+          ],
+          [
+            8,
+            "standard"
+          ]
+        ]
+      },
+      "resource": "sqlbolt"
+    },
+    {
+      "id": 14,
+      "title": "Above average orders",
+      "concept": "Subquery",
+      "difficulty": "Intermediate",
+      "prompt": "Return paid order id whose amount exceeds the average known paid amount, sorted by id.",
+      "hint": "Use the same population for the average.",
+      "solution": "SELECT id FROM orders WHERE status='paid' AND amount>(SELECT AVG(amount) FROM orders WHERE status='paid') ORDER BY id",
+      "explanation": "Use the same population for the average. Including cancellations changes the comparison.",
+      "mistakes": "Including cancellations changes the comparison.",
+      "expected": {
+        "columns": [
+          "id"
+        ],
+        "values": [
+          [
+            1
+          ],
+          [
+            3
+          ],
+          [
+            6
+          ],
+          [
+            7
+          ]
+        ]
+      },
+      "resource": "pgexercises"
+    },
+    {
+      "id": 15,
+      "title": "High value customer CTE",
+      "concept": "CTE",
+      "difficulty": "Intermediate",
+      "prompt": "Return customer_id and paid revenue >=200, sorted by customer_id.",
+      "hint": "Aggregate in a CTE then filter.",
+      "solution": "WITH revenue AS (SELECT customer_id,SUM(amount) AS total FROM orders WHERE status='paid' GROUP BY customer_id) SELECT customer_id,total FROM revenue WHERE total>=200 ORDER BY customer_id",
+      "explanation": "Aggregate in a CTE then filter. Do not filter individual orders at 200.",
+      "mistakes": "Do not filter individual orders at 200.",
+      "expected": {
+        "columns": [
+          "customer_id",
+          "total"
+        ],
+        "values": [
+          [
+            1,
+            250.0
+          ],
+          [
+            2,
+            200.0
+          ]
+        ]
+      },
+      "resource": "pgexercises"
+    },
+    {
+      "id": 16,
+      "title": "Monthly paid revenue",
+      "concept": "Date functions",
+      "difficulty": "Intermediate",
+      "prompt": "Return YYYY-MM month and paid revenue, sorted by month.",
+      "hint": "SQLite uses strftime.",
+      "solution": "SELECT strftime('%Y-%m',order_date),SUM(amount) FROM orders WHERE status='paid' GROUP BY strftime('%Y-%m',order_date) ORDER BY 1",
+      "explanation": "SQLite uses strftime. Grouping by month number alone merges years.",
+      "mistakes": "Grouping by month number alone merges years.",
+      "expected": {
+        "columns": [
+          "strftime('%Y-%m',order_date)",
+          "SUM(amount)"
+        ],
+        "values": [
+          [
+            "2027-02",
+            450.0
+          ],
+          [
+            "2027-03",
+            100.0
+          ]
+        ]
+      },
+      "resource": "pgexercises"
+    },
+    {
+      "id": 17,
+      "title": "Paid and cancelled counts",
+      "concept": "Conditional aggregation",
+      "difficulty": "Intermediate",
+      "prompt": "For each customer with any orders return customer_id, paid count, cancelled count. Sort by customer_id.",
+      "hint": "CASE inside SUM separates statuses.",
+      "solution": "SELECT customer_id,SUM(CASE WHEN status='paid' THEN 1 ELSE 0 END),SUM(CASE WHEN status='cancelled' THEN 1 ELSE 0 END) FROM orders GROUP BY customer_id ORDER BY customer_id",
+      "explanation": "CASE inside SUM separates statuses. WHERE paid would erase cancellations.",
+      "mistakes": "WHERE paid would erase cancellations.",
+      "expected": {
+        "columns": [
+          "customer_id",
+          "SUM(CASE WHEN status='paid' THEN 1 ELSE 0 END)",
+          "SUM(CASE WHEN status='cancelled' THEN 1 ELSE 0 END)"
+        ],
+        "values": [
+          [
+            1,
+            3,
+            0
+          ],
+          [
+            2,
+            1,
+            1
+          ],
+          [
+            3,
+            2,
+            0
+          ],
+          [
+            4,
+            1,
+            0
+          ]
+        ]
+      },
+      "resource": "pgexercises"
+    },
+    {
+      "id": 18,
+      "title": "Experiment conversion",
+      "concept": "Analytics",
+      "difficulty": "Intermediate",
+      "prompt": "Return variant, users, conversion rate as a decimal, sorted by variant.",
+      "hint": "Force real division.",
+      "solution": "SELECT variant,COUNT(*),1.0*SUM(converted)/COUNT(*) FROM experiments GROUP BY variant ORDER BY variant",
+      "explanation": "Force real division. Integer division truncates rates.",
+      "mistakes": "Integer division truncates rates.",
+      "expected": {
+        "columns": [
+          "variant",
+          "COUNT(*)",
+          "1.0*SUM(converted)/COUNT(*)"
+        ],
+        "values": [
+          [
+            "A",
+            2,
+            0.5
+          ],
+          [
+            "B",
+            3,
+            0.6666666666666666
+          ]
+        ]
+      },
+      "resource": "pgexercises"
+    },
+    {
+      "id": 19,
+      "title": "First paid order",
+      "concept": "ROW_NUMBER",
+      "difficulty": "Advanced",
+      "prompt": "Return customer_id and earliest paid order id, breaking date ties by id. Sort by customer_id.",
+      "hint": "Filter the window result in an outer query.",
+      "solution": "WITH ranked AS (SELECT *,ROW_NUMBER() OVER(PARTITION BY customer_id ORDER BY order_date,id) rn FROM orders WHERE status='paid') SELECT customer_id,id FROM ranked WHERE rn=1 ORDER BY customer_id",
+      "explanation": "Filter the window result in an outer query. MIN(id) is not necessarily the earliest date.",
+      "mistakes": "MIN(id) is not necessarily the earliest date.",
+      "expected": {
+        "columns": [
+          "customer_id",
+          "id"
+        ],
+        "values": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            4,
+            8
+          ]
+        ]
+      },
+      "resource": "pgexercises"
+    },
+    {
+      "id": 20,
+      "title": "Revenue ranks with ties",
+      "concept": "RANK",
+      "difficulty": "Advanced",
+      "prompt": "Return paid order id and descending amount RANK for non-NULL paid amounts, ordered by id.",
+      "hint": "RANK leaves gaps after ties.",
+      "solution": "SELECT id,RANK() OVER(ORDER BY amount DESC) FROM orders WHERE status='paid' AND amount IS NOT NULL ORDER BY id",
+      "explanation": "RANK leaves gaps after ties. Adding id to the window order destroys amount ties.",
+      "mistakes": "Adding id to the window order destroys amount ties.",
+      "expected": {
+        "columns": [
+          "id",
+          "RANK() OVER(ORDER BY amount DESC)"
+        ],
+        "values": [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            8,
+            6
+          ]
+        ]
+      },
+      "resource": "pgexercises"
+    },
+    {
+      "id": 21,
+      "title": "Dense revenue bands",
+      "concept": "DENSE_RANK",
+      "difficulty": "Advanced",
+      "prompt": "Return paid order id and descending amount DENSE_RANK for non-NULL paid amounts, sorted by id.",
+      "hint": "DENSE_RANK does not leave gaps.",
+      "solution": "SELECT id,DENSE_RANK() OVER(ORDER BY amount DESC) FROM orders WHERE status='paid' AND amount IS NOT NULL ORDER BY id",
+      "explanation": "DENSE_RANK does not leave gaps. ROW_NUMBER assigns different positions to equal amounts.",
+      "mistakes": "ROW_NUMBER assigns different positions to equal amounts.",
+      "expected": {
+        "columns": [
+          "id",
+          "DENSE_RANK() OVER(ORDER BY amount DESC)"
+        ],
+        "values": [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            8,
+            4
+          ]
+        ]
+      },
+      "resource": "pgexercises"
+    },
+    {
+      "id": 22,
+      "title": "Previous order amount",
+      "concept": "LAG",
+      "difficulty": "Advanced",
+      "prompt": "For each paid order return id and previous paid amount for that buyer ordered by date,id; final output by id.",
+      "hint": "The window order differs from display order.",
+      "solution": "SELECT id,LAG(amount) OVER(PARTITION BY customer_id ORDER BY order_date,id) FROM orders WHERE status='paid' ORDER BY id",
+      "explanation": "The window order differs from display order. Do not replace a real NULL previous value with zero.",
+      "mistakes": "Do not replace a real NULL previous value with zero.",
+      "expected": {
+        "columns": [
+          "id",
+          "LAG(amount) OVER(PARTITION BY customer_id ORDER BY order_date,id)"
+        ],
+        "values": [
+          [
+            1,
+            null
+          ],
+          [
+            2,
+            100.0
+          ],
+          [
+            3,
+            null
+          ],
+          [
+            5,
+            null
+          ],
+          [
+            6,
+            null
+          ],
+          [
+            7,
+            50.0
+          ],
+          [
+            8,
+            null
+          ]
+        ]
+      },
+      "resource": "pgexercises"
+    },
+    {
+      "id": 23,
+      "title": "Next purchase date",
+      "concept": "LEAD",
+      "difficulty": "Advanced",
+      "prompt": "Return paid order id and next paid order date for that customer ordered by date,id; display by id.",
+      "hint": "LEAD looks forward.",
+      "solution": "SELECT id,LEAD(order_date) OVER(PARTITION BY customer_id ORDER BY order_date,id) FROM orders WHERE status='paid' ORDER BY id",
+      "explanation": "LEAD looks forward. Partition by buyer to avoid crossing customers.",
+      "mistakes": "Partition by buyer to avoid crossing customers.",
+      "expected": {
+        "columns": [
+          "id",
+          "LEAD(order_date) OVER(PARTITION BY customer_id ORDER BY order_date,id)"
+        ],
+        "values": [
+          [
+            1,
+            "2027-02-02"
+          ],
+          [
+            2,
+            "2027-03-01"
+          ],
+          [
+            3,
+            null
+          ],
+          [
+            5,
+            "2027-02-05"
+          ],
+          [
+            6,
+            null
+          ],
+          [
+            7,
+            null
+          ],
+          [
+            8,
+            null
+          ]
+        ]
+      },
+      "resource": "pgexercises"
+    },
+    {
+      "id": 24,
+      "title": "Running revenue",
+      "concept": "Running totals",
+      "difficulty": "Advanced",
+      "prompt": "Return paid order id and running total of COALESCE(amount,0) over date,id, displayed in date,id order.",
+      "hint": "Specify ROWS and a stable order.",
+      "solution": "SELECT id,SUM(COALESCE(amount,0)) OVER(ORDER BY order_date,id ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) FROM orders WHERE status='paid' ORDER BY order_date,id",
+      "explanation": "Specify ROWS and a stable order. Default RANGE groups peers unexpectedly.",
+      "mistakes": "Default RANGE groups peers unexpectedly.",
+      "expected": {
+        "columns": [
+          "id",
+          "SUM(COALESCE(amount,0)) OVER(ORDER BY order_date,id ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)"
+        ],
+        "values": [
+          [
+            1,
+            100.0
+          ],
+          [
+            2,
+            150.0
+          ],
+          [
+            3,
+            350.0
+          ],
+          [
+            5,
+            350.0
+          ],
+          [
+            6,
+            450.0
+          ],
+          [
+            7,
+            550.0
+          ],
+          [
+            8,
+            550.0
+          ]
+        ]
+      },
+      "resource": "pgexercises"
+    },
+    {
+      "id": 25,
+      "title": "Three observed day average",
+      "concept": "Rolling averages",
+      "difficulty": "Advanced",
+      "prompt": "Aggregate paid revenue by order_date, then return date and mean revenue over current and previous two observed dates, ordered by date.",
+      "hint": "Aggregate before applying the window.",
+      "solution": "WITH daily AS (SELECT order_date,SUM(COALESCE(amount,0)) revenue FROM orders WHERE status='paid' GROUP BY order_date) SELECT order_date,AVG(revenue) OVER(ORDER BY order_date ROWS BETWEEN 2 PRECEDING AND CURRENT ROW) FROM daily ORDER BY order_date",
+      "explanation": "Aggregate before applying the window. This is observed dates, not three calendar days.",
+      "mistakes": "This is observed dates, not three calendar days.",
+      "expected": {
+        "columns": [
+          "order_date",
+          "AVG(revenue) OVER(ORDER BY order_date ROWS BETWEEN 2 PRECEDING AND CURRENT ROW)"
+        ],
+        "values": [
+          [
+            "2027-02-01",
+            100.0
+          ],
+          [
+            "2027-02-02",
+            175.0
+          ],
+          [
+            "2027-02-04",
+            116.66666666666667
+          ],
+          [
+            "2027-02-05",
+            116.66666666666667
+          ],
+          [
+            "2027-03-01",
+            66.66666666666667
+          ]
+        ]
+      },
+      "resource": "pgexercises"
+    },
+    {
+      "id": 26,
+      "title": "Top two buyers by segment",
+      "concept": "Top-N",
+      "difficulty": "Advanced",
+      "prompt": "Return segment,customer id,revenue for the top two paid-revenue customers in each segment; break ties by id. Include only customers with paid orders, NULL amounts zero. Sort by segment then id.",
+      "hint": "Use one row per customer before ranking.",
+      "solution": "WITH totals AS (SELECT c.segment,c.id,SUM(COALESCE(o.amount,0)) revenue FROM customers c JOIN orders o ON c.id=o.customer_id WHERE o.status='paid' GROUP BY c.segment,c.id), ranked AS (SELECT *,ROW_NUMBER() OVER(PARTITION BY segment ORDER BY revenue DESC,id) rn FROM totals) SELECT segment,id,revenue FROM ranked WHERE rn<=2 ORDER BY segment,id",
+      "explanation": "Use one row per customer before ranking. LIMIT 2 globally is not top two per segment.",
+      "mistakes": "LIMIT 2 globally is not top two per segment.",
+      "expected": {
+        "columns": [
+          "segment",
+          "id",
+          "revenue"
+        ],
+        "values": [
+          [
+            null,
+            4,
+            0.0
+          ],
+          [
+            "Enterprise",
+            2,
+            200.0
+          ],
+          [
+            "SMB",
+            1,
+            250.0
+          ],
+          [
+            "SMB",
+            3,
+            100.0
+          ]
+        ]
+      },
+      "resource": "pgexercises"
+    },
+    {
+      "id": 27,
+      "title": "Exact day-seven retention",
+      "concept": "Retention",
+      "difficulty": "Advanced",
+      "prompt": "For each signup month return cohort month, cohort size, and count of users with visit exactly seven days after signup. Sort by month.",
+      "hint": "EXISTS prevents duplicate visits multiplying users.",
+      "solution": "SELECT strftime('%Y-%m',c.signup_date),COUNT(*),SUM(CASE WHEN EXISTS(SELECT 1 FROM events e WHERE e.customer_id=c.id AND e.event='visit' AND e.event_date=date(c.signup_date,'+7 days')) THEN 1 ELSE 0 END) FROM customers c GROUP BY 1 ORDER BY 1",
+      "explanation": "EXISTS prevents duplicate visits multiplying users. Retention is exact day seven here, not on-or-after.",
+      "mistakes": "Retention is exact day seven here, not on-or-after.",
+      "expected": {
+        "columns": [
+          "strftime('%Y-%m',c.signup_date)",
+          "COUNT(*)",
+          "SUM(CASE WHEN EXISTS(SELECT 1 FROM events e WHERE e.customer_id=c.id AND e.event='visit' AND e.event_date=date(c.signup_date,'+7 days')) THEN 1 ELSE 0 END)"
+        ],
+        "values": [
+          [
+            "2027-01",
+            2,
+            1
+          ],
+          [
+            "2027-02",
+            3,
+            1
+          ]
+        ]
+      },
+      "resource": "pgexercises"
+    },
+    {
+      "id": 28,
+      "title": "Monthly acquisition cohorts",
+      "concept": "Cohorts",
+      "difficulty": "Advanced",
+      "prompt": "Return signup month and customer count sorted by month.",
+      "hint": "Cohorts are anchored on signup.",
+      "solution": "SELECT strftime('%Y-%m',signup_date),COUNT(*) FROM customers GROUP BY 1 ORDER BY 1",
+      "explanation": "Cohorts are anchored on signup. Order month is not acquisition cohort.",
+      "mistakes": "Order month is not acquisition cohort.",
+      "expected": {
+        "columns": [
+          "strftime('%Y-%m',signup_date)",
+          "COUNT(*)"
+        ],
+        "values": [
+          [
+            "2027-01",
+            2
+          ],
+          [
+            "2027-02",
+            3
+          ]
+        ]
+      },
+      "resource": "pgexercises"
+    },
+    {
+      "id": 29,
+      "title": "Ordered conversion funnel",
+      "concept": "Funnels",
+      "difficulty": "Advanced",
+      "prompt": "Return one row: distinct visitors, visitors with a signup on/after their first visit, and those signups with purchase on/after signup.",
+      "hint": "Build each stage from the preceding stage.",
+      "solution": "WITH v AS (SELECT customer_id,MIN(event_date) d FROM events WHERE event='visit' GROUP BY customer_id), s AS (SELECT v.customer_id,MIN(e.event_date) d FROM v JOIN events e ON e.customer_id=v.customer_id AND e.event='signup' AND e.event_date>=v.d GROUP BY v.customer_id), p AS (SELECT DISTINCT s.customer_id FROM s JOIN events e ON e.customer_id=s.customer_id AND e.event='purchase' AND e.event_date>=s.d) SELECT (SELECT COUNT(*) FROM v),(SELECT COUNT(*) FROM s),(SELECT COUNT(*) FROM p)",
+      "explanation": "Build each stage from the preceding stage. Independent stage counts do not enforce event order.",
+      "mistakes": "Independent stage counts do not enforce event order.",
+      "expected": {
+        "columns": [
+          "(SELECT COUNT(*) FROM v)",
+          "(SELECT COUNT(*) FROM s)",
+          "(SELECT COUNT(*) FROM p)"
+        ],
+        "values": [
+          [
+            4,
+            3,
+            1
+          ]
+        ]
+      },
+      "resource": "pgexercises"
+    },
+    {
+      "id": 30,
+      "title": "Month-over-month change",
+      "concept": "LAG and CTE",
+      "difficulty": "Advanced",
+      "prompt": "Return month, revenue, and revenue minus previous observed month revenue (NULL for first month), sorted by month.",
+      "hint": "Compute monthly totals first.",
+      "solution": "WITH monthly AS (SELECT strftime('%Y-%m',order_date) month,SUM(COALESCE(amount,0)) revenue FROM orders WHERE status='paid' GROUP BY 1) SELECT month,revenue,revenue-LAG(revenue) OVER(ORDER BY month) FROM monthly ORDER BY month",
+      "explanation": "Compute monthly totals first. Do not calculate changes between raw orders.",
+      "mistakes": "Do not calculate changes between raw orders.",
+      "expected": {
+        "columns": [
+          "month",
+          "revenue",
+          "revenue-LAG(revenue) OVER(ORDER BY month)"
+        ],
+        "values": [
+          [
+            "2027-02",
+            450.0,
+            null
+          ],
+          [
+            "2027-03",
+            100.0,
+            -350.0
+          ]
+        ]
+      },
+      "resource": "pgexercises"
+    },
+    {
+      "id": 31,
+      "title": "Customers without purchases",
+      "concept": "Anti join",
+      "difficulty": "Advanced",
+      "prompt": "Return customer ids without any paid orders, sorted by id.",
+      "hint": "NOT EXISTS handles absence safely.",
+      "solution": "SELECT c.id FROM customers c WHERE NOT EXISTS(SELECT 1 FROM orders o WHERE o.customer_id=c.id AND o.status='paid') ORDER BY c.id",
+      "explanation": "NOT EXISTS handles absence safely. NOT IN may fail if its subquery contains NULL.",
+      "mistakes": "NOT IN may fail if its subquery contains NULL.",
+      "expected": {
+        "columns": [
+          "id"
+        ],
+        "values": [
+          [
+            5
+          ]
+        ]
+      },
+      "resource": "pgexercises"
+    },
+    {
+      "id": 32,
+      "title": "Revenue share by segment",
+      "concept": "Window aggregate",
+      "difficulty": "Advanced",
+      "prompt": "Return segment and share of total known paid revenue, sorted by segment; NULL segment retained.",
+      "hint": "Use a window over aggregated segments.",
+      "solution": "WITH totals AS (SELECT c.segment,SUM(COALESCE(o.amount,0)) revenue FROM customers c JOIN orders o ON c.id=o.customer_id WHERE o.status='paid' GROUP BY c.segment) SELECT segment,1.0*revenue/NULLIF(SUM(revenue) OVER(),0) FROM totals ORDER BY segment",
+      "explanation": "Use a window over aggregated segments. Do not average customer percentages.",
+      "mistakes": "Do not average customer percentages.",
+      "expected": {
+        "columns": [
+          "segment",
+          "1.0*revenue/NULLIF(SUM(revenue) OVER(),0)"
+        ],
+        "values": [
+          [
+            null,
+            0.0
+          ],
+          [
+            "Enterprise",
+            0.36363636363636365
+          ],
+          [
+            "SMB",
+            0.6363636363636364
+          ]
+        ]
+      },
+      "resource": "pgexercises"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "status": "unknown",
+  "checked_at": null,
+  "attempted_at": null,
+  "last_success_at": null,
+  "verified": false,
+  "result": "awaiting_workflow_verification"
+}

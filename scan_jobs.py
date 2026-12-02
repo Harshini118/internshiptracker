@@ -5,6 +5,9 @@ Reads openly published job-board JSON/Markdown, keeps source links and dates, an
 publishes public job metadata ONLY. Never include applicant records or auth keys.
 """
 from __future__ import annotations
+import csv
+import io
+from job_policy import evaluate
 import datetime as dt
 import hashlib
 import html
@@ -21,18 +24,8 @@ ROOT = Path(__file__).resolve().parent
 OUT = ROOT / 'jobs' / 'feed.json'
 BASE = 'https://raw.githubusercontent.com/'
 USER_AGENT = 'NextOffer-InternshipFinder/2.0 (public GitHub boards; 20-minute schedule)'
-SOURCES = [
-    ('Dreamwork Business', 'json', 'dreamworkhq/Tech-Internships-2027/main/data/business-listings.json'),
-    ('Dreamwork International', 'json', 'dreamworkhq/Tech-Internships-2027/main/data/international-listings.json'),
-    ('Simplify Summer 2027', 'markdown', 'SimplifyJobs/Summer2027-Internships/dev/README.md'),
-    ('Simplify Off-Season', 'markdown', 'SimplifyJobs/Summer2027-Internships/dev/README-Off-Season.md'),
-    ('2027 Tech Jobs Off-Cycle', 'markdown', 'aprameyak/2027-tech-jobs/main/OFFCYCLE.md'),
-    ('2027 Tech Jobs Summer', 'markdown', 'aprameyak/2027-tech-jobs/main/SUMMER.md'),
-    ('2027 Product Data Business', 'markdown', 'yt6363/summer-2027-internships/main/README.md'),
-    ('ApplyGuy Verified Internships', 'json', 'ApplyGuy/2027-Internships/main/data/internships.json'),
-    ('European Opportunities', 'json', 'https://techopportunities.eu/open-opportunities.json'),
-]
-ROLE = re.compile(r'\b(data\s+(?:analytic\w*|analys\w*|science|scientist|insight\w*|engineer\w*|operations)|analytics?|business\s+(?:intelligence|analys\w*|insights?|operations?|strategy)|BI\b|intelligence|insights?|reporting|product\s+(?:analytic\w*|analys\w*|manag\w*|operations?|strateg\w*)|technical\s+program|program\s+manag\w*|project\s+manag\w*|project\s+coordinat\w*|operations?\s+(?:analys\w*|research|strateg\w*|intern)|decision\s+science|marketing\s+analytic\w*|growth\s+analys\w*|customer\s+(?:analys\w*|insights?)|supply\s+chain\s+analys\w*|financial\s+analys\w*|research\s+analys\w*|ai\s+product|business\s+systems)\b', re.I)
+SOURCES = json.loads((ROOT/'jobs'/'sources.json').read_text())['sources']
+ROLE = re.compile(r'\b(data\s+(?:analytic\w*|analys\w*|science|scientist|insight\w*|engineer\w*|operations)|analytics?|business\s+(?:intelligence|analys\w*|insights?|operations?|strategy)|BI\b|intelligence|insights?|reporting|product\s+(?:analytic\w*|analys\w*|manag\w*|operations?|strateg\w*)|technical\s+program|program\s+manag\w*|project\s+manag\w*|project\s+coordinat\w*|operations?\s+(?:analys\w*|research|strateg\w*|intern)|machine\s+learning|applied\s+(?:ml|ai)|decision\s+science|marketing\s+analytic\w*|growth\s+analys\w*|customer\s+(?:analys\w*|insights?)|supply\s+chain\s+analys\w*|financial\s+analys\w*|research\s+analys\w*|ai\s+product|business\s+systems)\b', re.I)
 WRONG = re.compile(r'\b(phd|ph\.d\.?|doctoral|postdoctoral|senior|staff\s+engineer|principal\s+engineer|senior\s+manager)\b', re.I)
 INTERNSHIP = re.compile(r'\b(intern\w*|co[\s-]?op|placement|apprentice|working\s+student|werkstudent|stage|stagiaire|practicante)\b', re.I)
 SPRING = re.compile(r'\b(spring|winter|jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|april|off[\s-]?cycle|co[\s-]?op)\b', re.I)
@@ -94,7 +87,8 @@ def term_for(title, text='', source=''):
 
 def included(title, context=''):
     if not ROLE.search(title): return False
-    if WRONG.search(title): return False
+    # Degree filtering is evidence-based in the policy; keep public metadata for audit.
+    if re.search(r'\b(senior|principal|postdoctoral)\b',title,re.I): return False
     # GitHub lists include some full-time roles; require internship / placement evidence.
     if not INTERNSHIP.search(title) and not INTERNSHIP.search(context): return False
     return True
@@ -165,9 +159,10 @@ def make_job(title, company, location, url, source, source_url, posted_at='', co
         'posted_at_raw': clean(posted_at)[:60],
         'date_precision': precision, 'date_basis': basis,
         'education': clean(education),
-        'description': clean(description)[:240],
+        'description': re.sub(r'<[^>]*>', ' ', str(description or ''))[:20000],
         'country_code': code or '',
         'full_jd_available': bool(description and len(description)>200),
+        'requirements_provenance':'board metadata; verify on employer site',
     }
 
 
@@ -190,13 +185,20 @@ def json_jobs(text, source, source_url):
             row.get('education') or '',
             row.get('description') or '',
             row.get('locationCountryCode') or '',
-            ('source-reported' if row.get('postedAt') or row.get('posted_at') or row.get('posted') else 'board-indexed'),
+            ('board-reported' if row.get('postedAt') or row.get('posted_at') or row.get('posted') else 'board-indexed'),
         )
-        if job: jobs.append(job)
+        if job:
+            job['full_jd_available']=row.get('full_jd_available') is True
+            for key in ('official_evidence','country_code','start_date','end_date','graduation_min','graduation_max'):
+                if row.get(key):job[key]=row[key]
+            jobs.append(job)
     return jobs
 
 
 def markdown_jobs(text, source, source_url):
+    html_rows=re.findall(r'<tr\b[^>]*>([\s\S]*?)</tr>',text,re.I)
+    if html_rows:
+        text += '\n'+'\n'.join('| '+' | '.join(re.findall(r'<t[dh]\b[^>]*>([\s\S]*?)</t[dh]>',row,re.I))+' |' for row in html_rows)
     out, headings, prev_company = [], '', ''
     for raw in text.splitlines():
         line = raw.strip()
@@ -216,13 +218,18 @@ def markdown_jobs(text, source, source_url):
         # Some lists link only the company homepage in column 1 and put the
         # ACTUAL employer application in column 5 or 6. Prefer Apply links.
         apply_fields = [c for c in cells[3:] if re.search(r'\bapply\b|applications?/link',c,re.I)]
-        url = next((best_link(c) for c in apply_fields if best_link(c)), '') or best_link(cells[1]) or best_link(joined)
+        url = next((best_link(c) for c in apply_fields if best_link(c)), '') or next((best_link(c) for c in cells[3:] if best_link(c)), '') or best_link(cells[1])
         # Any rich markdown list typically has a link to the exact job.
         education = next((clean(c) for c in cells[3:] if re.search(r'undergrad|bachelor|master|phd|degree',c,re.I)), '')
-        date = next((clean(c) for c in reversed(cells[3:]) if re.search(r'\b(?:\d+[dwhm]|\d{4}-\d\d-\d\d|nov|dec|oct|sep)\b', c, re.I)), '')
-        job = make_job(role, company, loc, url,source,source_url,date,headings,education,date_basis=('board-added' if '2027 Tech Jobs' in source else 'board-reported'))
+        date = next((clean(c) for c in reversed(cells[3:]) if re.search(r'\b(?:\d+[dwhm]|\d{4}-\d\d-\d\d|jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\b', c, re.I)), '')
+        job = make_job(role, company, loc, url,source,source_url,date,headings+' internship',education,date_basis=('board-added' if '2027 Tech Jobs' in source else 'board-reported'))
         if job: out.append(job)
     return out
+
+
+def csv_jobs(text, source, source_url):
+    rows=list(csv.DictReader(io.StringIO(text)))
+    return json_jobs(json.dumps(rows),source,source_url)
 
 
 def prefer(a,b):
@@ -230,7 +237,7 @@ def prefer(a,b):
     def rank(j):
         u=j.get('url','')
         direct = not any(x in u for x in ('dreamworkhq.com/job/', 'simplify.jobs/job/', 'github.com/'))
-        return (int(direct)*5 + int(bool(j.get('posted_at'))) + int(bool(j.get('education'))) + len(j.get('description',''))/100)
+        return (int(bool(j.get('official_evidence')))*20 + int(direct)*5 + int(bool(j.get('posted_at'))) + int(bool(j.get('education'))) + len(j.get('description',''))/100)
     return a if rank(a)>=rank(b) else b
 
 
@@ -241,25 +248,38 @@ def main():
         except (ValueError, OSError): old={}
     old_by_id = {j.get('id'):j for j in old.get('jobs',[]) if j.get('id')}
     found, source_status, failures = {}, {}, []
+    by_url={}
     current = now()
-    for label, kind, path in SOURCES:
-        url = path if path.startswith('https://') else BASE + path
+    for entry in SOURCES:
+        label,kind,path=entry['name'],entry['format'],entry['path']
+        previous=old.get('source_status',{}).get(label,{})
+        if not entry.get('enabled'):
+            source_status[label]={'status':'not_ingested','reason':entry.get('reason'),'matched':0,'homepage':entry.get('homepage','https://github.com/'+('/'.join(path.split('/')[:2])))}
+            continue
+        url = 'https://github.com/Harshini118/internshiptracker/blob/main/'+path[6:] if path.startswith('local:') else path if path.startswith('https://') else BASE + path
         try:
-            raw = fetch(url)
-            rows = json_jobs(raw,label,url) if kind == 'json' else markdown_jobs(raw,label,url)
+            raw = (ROOT/path[6:]).read_text() if path.startswith('local:') else fetch(url)
+            rows = json_jobs(raw,label,url) if kind == 'json' else csv_jobs(raw,label,url) if kind=='csv' else markdown_jobs(raw,label,url)
             if not rows: raise ValueError('No relevant rows; source may have changed formatting')
-            source_status[label] = {'status':'ok','matched':len(rows)}
+            source_status[label] = {'status':'ok','matched':len(rows),'last_success':current,'last_retrieval':current,'last_update':json.loads(raw).get('updatedAt') or json.loads(raw).get('generatedAt') if kind=='json' and isinstance(json.loads(raw),dict) else None,'duplicates':0,'date_accuracy':'Board dates, not verified employer posting time','url':url,'attribution':entry.get('attribution',label)}
             for job in rows:
-                prev=found.get(job['id'])
-                if prev: job=prefer(prev,job)
-                older=old_by_id.get(job['id'],{})
+                url_parts=urllib.parse.urlparse(job['url']);url_key=job['url'] if url_parts.path.strip('/').lower() not in ('','careers','jobs','search') or url_parts.query else ''
+                existing=(by_url.get(url_key) if url_key else None) or (job['id'] if job['id'] in found else None)
+                prev=found.get(existing)
+                if prev:
+                    source_status[label]['duplicates']+=1
+                    sources=list(dict.fromkeys(prev.get('sources',[prev['source']])+[label]))
+                    aliases=list(dict.fromkeys(prev.get('aliases',[])+[job['id']]))
+                    job=prefer(prev,job).copy();job['id']=existing;job['sources']=sources;job['aliases']=aliases
+                if url_key:by_url[url_key]=job['id']
+                older=old_by_id.get(job['id']) or next((old_by_id[a] for a in job.get('aliases',[]) if a in old_by_id),{})
                 job['first_seen']=older.get('first_seen',current)
                 job['last_seen']=current
                 job['stale']=False
                 found[job['id']]=job
         except Exception as exc:
             failures.append(label)
-            source_status[label]={'status':'error','reason':str(exc)[:180]}
+            source_status[label]={'status':'error','reason':str(exc)[:180],'last_retrieval':current,'last_success':previous.get('last_success'),'matched':0}
             print(f'ERROR {label}: {exc}',file=sys.stderr)
     if not found:
         raise RuntimeError('No sources succeeded: refusing to publish an empty feed')
@@ -274,12 +294,12 @@ def main():
             found[job_id] = dict(job, stale=True)
     jobs=list(found.values())
     # Prioritize newly indexed and recent source-reported postings, keeping Spring prominent.
-    jobs.sort(key=lambda j:(j.get('first_seen',''),j.get('posted_at',''),j.get('term')=='Spring / off-cycle'),reverse=True)
+    jobs.sort(key=lambda j:(j.get('first_seen',''),j.get('posted_at',''),j.get('term')=='Summer'),reverse=True)
     jobs=jobs[:3000]
-    new_ids=[j['id'] for j in jobs if j['id'] not in old_by_id]
-    feed={'version':2,'generated_at':current,'scan_every_minutes':20,'total':len(jobs),
+    new_ids=[j['id'] for j in jobs if j['id'] not in old_by_id and not any(a in old_by_id for a in j.get('aliases',[]))]
+    feed={'version':5,'generated_at':current,'scan_every_minutes':20,'total':len(jobs),
           'new_count':len(new_ids), 'new_ids':new_ids,
-          'source_status':source_status,'jobs':jobs}
+          'source_status':source_status,'jobs':jobs, 'summer_count':sum(evaluate(j)['term']=='summer' and not evaluate(j)['excluded'] for j in jobs),'spring_count':sum(evaluate(j)['term']=='spring' and not evaluate(j)['excluded'] for j in jobs)}
     OUT.parent.mkdir(parents=True,exist_ok=True)
     OUT.write_text(json.dumps(feed,ensure_ascii=False,separators=(',',':'))+'\n',encoding='utf-8')
     print(f'Wrote {OUT}: {len(jobs)} roles, {feed["new_count"]} new, {len(failures)} source warnings')

@@ -1,0 +1,21 @@
+# v5 verification
+
+Executed locally December 1, 2026: 58 Node tests and 7 Python tests passed. SQL reference queries ran on two datasets each (64 executions), plus incorrect, edge-case-specific, equivalent-CTE and multiple-statement queries. Test commands are in README and CI.
+
+| Requested regression | Evidence |
+| --- | --- |
+| Summer default / Spring separate | Node navigation wiring + browser selected Summer tab and separate Spring queue |
+| Master's-only / PhD-only excluded; bachelor's-or-master's retained | Shared policy fixtures executed in JavaScript and Python |
+| June 2028 windows / month boundaries | Shared inclusive and excluding window fixtures |
+| January-only / March queue / June summer dates | Shared term fixtures |
+| International inclusion / country-specific permission | Shared GB role and independent-country fixtures |
+| Unknown sponsorship / possible future status | Shared evidence and current-authorization fixtures |
+| Incompatible cannot urgent-alert | JS gate and Python notifier fixtures |
+| Source errors visible / duplicates | Simulated failed source + merged employer URL, asserted feed health |
+| SQL executes and validates | Actual bundled SQLite/WASM runner tests and browser execution |
+| Study persists | Seeded state save/reload and browser SQL attempt after refresh |
+| Applications / Supabase / reviews intact | Seeded legacy save/reload, simulated cloud hydration, signed-out recovery |
+| Notification success cannot be invented | Rejected API response and request exception both return false |
+| Sensitive profile not public | Public-file privacy checks; device-only profile separate from exported/synced state |
+
+Manual QA and deployment details are recorded in the PR. Tests validate the implemented conservative rules, not all natural-language job descriptions. Unknown fields remain unverified. No production applicant data was used. Telegram delivery and project-source verification must be reported separately from test results.
