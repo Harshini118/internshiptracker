@@ -1,6 +1,6 @@
 # v5 verification
 
-Executed locally December 1, 2026: 58 Node tests and 7 Python tests passed. SQL reference queries ran on two datasets each (64 executions), plus incorrect, edge-case-specific, equivalent-CTE and multiple-statement queries. Test commands are in README and CI.
+Executed locally December 1, 2026: 58 Node tests and 8 Python tests passed. SQL reference queries ran on two datasets each (64 executions), plus incorrect, edge-case-specific, equivalent-CTE and multiple-statement queries. Test commands are in README and CI.
 
 | Requested regression | Evidence |
 | --- | --- |
@@ -19,3 +19,5 @@ Executed locally December 1, 2026: 58 Node tests and 7 Python tests passed. SQL 
 | Sensitive profile not public | Public-file privacy checks; device-only profile separate from exported/synced state |
 
 Manual QA: SQL execution and attempt/draft persistence after refresh; saved-job review; separate Summer/Spring queues; adaptive concept review; desktop and 390px mobile layout (390px scroll width); no console errors observed. Screenshot review also caught and corrected a decorative overlay over dashboard controls. GitHub CLI authentication is now available for publication. PR CI and GitHub Pages deployment results are recorded in the release PR and workflow runs. Telegram delivery is verified separately through redacted runtime status and workflow evidence. Tests validate the implemented conservative rules, not all natural-language job descriptions. Unknown fields remain unverified. No production applicant data was used. Telegram delivery and project-source verification must be reported separately from test results.
+
+Release follow-up: the private Telegram test was API-confirmed in workflow 46807303820, and Pages deployment 46807320948 succeeded. Dispatching the test and scanner together exposed a stale-checkout push race; both now check out current main and use bounded, non-forced publication retries. A local two-checkout Git integration test verifies conflict recovery preserves unrelated upstream changes and produces a fast-forward remote result.
