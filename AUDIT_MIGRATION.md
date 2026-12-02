@@ -27,3 +27,5 @@ Audit baseline: `77f0c67233a7566deebd8a388086e5756d2d9601` (main was scanned aga
 ## Verification and limits
 
 Automated fixture tests load realistic legacy application/history/import/review/study state, save/reload it, and simulate Supabase hydration and signed-out initialization. They assert preserved values rather than using a live account. Browser QA confirms SQLite execution, draft/attempt persistence and navigation. This is not verification of production Supabase row-level-security policy, delivery credentials, or a real user's current records; those were intentionally left untouched.
+
+Resume follow-up: `nextoffer_resume_private_v1:<account-or-local>` stores base text, prompt template and job-specific tailored versions only on this device. It is separate from Supabase and the legacy state key. The explicit device-to-account import copies only resume settings; private backup restore retains a before-import recovery copy and clears approvals. No resume content or signed Simplify download URL is committed or added to a feed.

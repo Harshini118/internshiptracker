@@ -105,6 +105,15 @@
       "enabled": false,
       "verified_at": "2026-12-01",
       "reason": "Repository API confirms maintained public repository; reuse permission and parser not verified. Not ingested."
+    },
+    {
+      "name": "zero2sudo Instagram Stories",
+      "format": "external",
+      "path": "https://www.instagram.com/zero2sudo/",
+      "homepage": "https://www.instagram.com/zero2sudo/",
+      "enabled": false,
+      "verified_at": "2026-12-01",
+      "reason": "Evaluated but not ingested: public profile lookup returned HTTP 429; no authorized reliable Story feed has been established. No Stories are monitored or collected. Use official employer links from tips for individual review."
     }
   ]
 }
