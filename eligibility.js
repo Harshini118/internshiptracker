@@ -21,19 +21,20 @@ function evaluate(j,profile={}){
  }
  if(j.graduation_min||j.graduation_max){if((j.graduation_min&&'2028-06-01'<j.graduation_min)||(j.graduation_max&&'2028-06-01'>j.graduation_max)){education='ineligible';reason='Mandatory graduation window excludes June 2028.';}}
  let term='verification',termConfirmed=false;
- const fixedYear=years.some(y=>y!==2027&&y!==2028)&&matches(text,/(?:summer|spring|winter|fall|autumn)\s+20(?:26|29|30)/i);
+ const schedule=[j.title,j.board_terms,j.description,j.private_jd].filter(Boolean).join(' ').replace(/(?:graduat\w*|degree completion)[^.\n;]{0,130}/ig,'');
+ const fixedYear=matches(schedule,/(?:summer|spring|winter|fall|autumn)\s+20\d\d/i)&&!matches(schedule,/(?:summer|spring|winter|fall|autumn)\s+2027/i);
  const nonIntern=matches(text,/new[ -]?grad|permanent|full[ -]?time employee/i)&&!matches(j.title,/intern|co[ -]?op|placement/i);
- const january=matches(text,/\b(?:jan(?:uary)?|feb(?:ruary)?|winter)\b/i)&&!matches(text,/flexible|march|april|mar\s+2027|apr\s+2027/i);
- if(fixedYear||nonIntern||j.employment_type==='permanent')term='ineligible';
+ const january=matches(schedule,/\b(?:jan(?:uary)?|feb(?:ruary)?|winter)\b/i)&&!matches(schedule,/spring|flexible|march|april|mar\s+2027|apr\s+2027/i);
+ if(j.closed||fixedYear||nonIntern||j.employment_type==='permanent')term='ineligible';
  else if(j.start_date){
   if(j.start_date>='2027-06-14'&&j.start_date<='2027-07-31'){term='summer';termConfirmed=true;}
   else if(j.start_date>='2027-03-22'&&j.start_date<='2027-04-15'&&(!j.end_date||j.end_date<='2027-08-31')){term='spring';termConfirmed=true;}
  }else if(january)term='ineligible';
- else if(matches(text,/spring[\s/&–-]+summer|spring|off[ -]?cycle/i)){term='spring';}
- else if(matches(text,/summer\s*2027|2027.{0,15}summer/i)){term='summer';}
+ else if(matches(schedule,/spring[\s/&–-]+summer|spring|off[ -]?cycle/i)){term='spring';}
+ else if(matches(schedule,/summer\s*2027|2027.{0,15}summer/i)){term='summer';}
  else if(j.term==='Summer')term='summer';
  else if(j.term==='Spring / off-cycle')term='spring';
- if(matches(text,/\bfall\b|\bautumn\b/i)&&!matches(text,/spring|summer|flexible/i))term='ineligible';
+ if(matches(schedule,/\bfall\b|\bautumn\b/i)&&!matches(schedule,/spring|summer|flexible/i))term='ineligible';
  const evidence=/^https:\/\//.test(j.official_evidence||'')?j.official_evidence:'';
  let authorization='unknown',authReason="Needs verification. Official posting does not establish a compatible authorization path.";
  const country=j.country_code||'unknown',current=(profile.countries||{})[country]||(profile.jobCountry===country?profile.currentAuthorization:'unknown')||'unknown';
