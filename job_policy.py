@@ -21,16 +21,18 @@ def evaluate(j, profile=None):
         elif years and bachelor and education!='ineligible':education='eligible'
     if (j.get('graduation_min') and j['graduation_min']>'2028-06-01') or (j.get('graduation_max') and j['graduation_max']<'2028-06-01'):education='ineligible'
     term='verification';confirmed=False
-    january=has(r'\b(?:jan(?:uary)?|feb(?:ruary)?|winter)\b') and not has(r'flexible|march|april|mar\s+2027|apr\s+2027')
-    if has(r'(?:summer|spring|winter|fall|autumn)\s+20(?:26|29|30)') or (has(r'new[ -]?grad|permanent|full[ -]?time employee') and not re.search(r'intern|co[ -]?op|placement',j.get('title',''),re.I)) or j.get('employment_type')=='permanent':term='ineligible'
+    schedule=re.sub(r'(?:graduat\w*|degree completion)[^.\n;]{0,130}', '', ' '.join(str(j.get(k) or '') for k in ('title','board_terms','description','private_jd')), flags=re.I)
+    timing=lambda rx: bool(re.search(rx,schedule,re.I))
+    january=timing(r'\b(?:jan(?:uary)?|feb(?:ruary)?|winter)\b') and not timing(r'spring|flexible|march|april|mar\s+2027|apr\s+2027')
+    if j.get('closed') or (timing(r'(?:summer|spring|winter|fall|autumn)\s+20\d\d') and not timing(r'(?:summer|spring|winter|fall|autumn)\s+2027')) or (has(r'new[ -]?grad|permanent|full[ -]?time employee') and not re.search(r'intern|co[ -]?op|placement',j.get('title',''),re.I)) or j.get('employment_type')=='permanent':term='ineligible'
     elif j.get('start_date'):
         if '2027-06-14'<=j['start_date']<='2027-07-31':term='summer';confirmed=True
         elif '2027-03-22'<=j['start_date']<='2027-04-15' and (not j.get('end_date') or j['end_date']<='2027-08-31'):term='spring';confirmed=True
     elif january:term='ineligible'
-    elif has(r'spring|off[ -]?cycle'):term='spring'
-    elif has(r'summer\s*2027|2027.{0,15}summer') or j.get('term')=='Summer':term='summer'
+    elif timing(r'spring|off[ -]?cycle'):term='spring'
+    elif timing(r'summer\s*2027|2027.{0,15}summer') or j.get('term')=='Summer':term='summer'
     elif j.get('term')=='Spring / off-cycle':term='spring'
-    if has(r'\bfall\b|\bautumn\b') and not has(r'spring|summer|flexible'):term='ineligible'
+    if timing(r'\bfall\b|\bautumn\b') and not timing(r'spring|summer|flexible'):term='ineligible'
     country=j.get('country_code') or 'unknown'
     current=profile.get('countries',{}).get(country) or (profile.get('currentAuthorization','unknown') if profile.get('jobCountry')==country else 'unknown')
     auth='unknown'
