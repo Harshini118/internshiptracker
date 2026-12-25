@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "status": "no_matches",
-  "checked_at": "2026-12-25T00:00:52.099926+00:00",
-  "attempted_at": "2026-12-24T20:02:11.732023+00:00",
-  "last_success_at": "2026-12-24T20:02:11.732023+00:00",
+  "status": "delivered",
+  "checked_at": "2026-12-25T05:36:07.623687+00:00",
+  "attempted_at": "2026-12-25T05:36:07.623687+00:00",
+  "last_success_at": "2026-12-25T05:36:07.623687+00:00",
   "verified": true,
   "result": "api_confirmed"
 }
